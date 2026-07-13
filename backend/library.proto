@@ -1,0 +1,74 @@
+syntax = "proto3";
+
+package library;
+
+message Book {
+  int32 id = 1;
+  string title = 2;
+  string author = 3;
+  string isbn = 4;
+  string genre = 5;
+  int32 total_copies = 6;
+  int32 available_copies = 7;
+  string created_at = 8;
+}
+
+message BookList {
+  repeated Book books = 1;
+}
+
+message Member {
+  int32 id = 1;
+  string name = 2;
+  string email = 3;
+  string phone = 4;
+  string joined_at = 5;
+}
+
+message MemberList {
+  repeated Member members = 1;
+}
+
+message Borrowing {
+  int32 id = 1;
+  int32 book_id = 2;
+  int32 member_id = 3;
+  Book book = 4;
+  Member member = 5;
+  string borrowed_at = 6;
+  string due_at = 7;
+  string returned_at = 8;
+  string status = 9;
+}
+
+message BorrowingList {
+  repeated Borrowing borrowings = 1;
+}
+
+// Request and Response payloads
+message BookRequest {
+  string title = 1;
+  string author = 2;
+  string isbn = 3;
+  string genre = 4;
+  int32 total_copies = 5;
+}
+
+message MemberRequest {
+  string name = 1;
+  string email = 2;
+  string phone = 3;
+}
+
+message BorrowRequest {
+  int32 book_id = 1;
+  int32 member_id = 2;
+}
+
+message ErrorResponse {
+  string error = 1;
+}
+
+message MessageResponse {
+  string message = 2;
+}
